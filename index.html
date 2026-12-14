@@ -1,14 +1,50 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8f8f5" />
-    <meta name="description" content="KuanNing Chang — personal portfolio, research projects, and publications." />
-    <title>KuanNing Chang — Portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KuanNing Chang</title>
+<meta name="description" content="KuanNing Chang explores interactive systems, extended reality (XR), and physical-digital experiences through research and prototyping.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero" id="top">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#top" data-text="name"></a>
+    <div class="nav-links">
+      <a href="#about">About</a><a href="#work">Projects</a><a href="#background">Background</a><a href="#publications">Publications</a>
+    </div>
+  </nav>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 data-text="statement"></h1>
+      <p class="who"><strong data-text="fullName"></strong><span data-text="role"></span></p>
+      <div class="icons" data-links></div>
+    </div>
+    <canvas id="field" aria-hidden="true"></canvas>
+  </div>
+</header>
+<main>
+  <section id="about" class="wrap about">
+    <div id="photo"></div>
+    <div><h2>About</h2><div id="about-text" class="prose"></div></div>
+    <div id="news-col"><h2>News</h2><dl id="news"></dl></div>
+  </section>
+  <section id="work" class="wrap"><h2>Selected projects</h2><div id="work-list" class="work"></div></section>
+  <div id="background">
+  <section id="education" class="wrap split"><h2>Education</h2><ol id="edu-list" class="timeline"></ol></section>
+  <section id="experience" class="wrap split"><h2>Work experience</h2><ol id="exp-list" class="timeline"></ol></section>
+  </div>
+  <section id="publications" class="wrap split"><h2>Publications</h2><ul id="pub-list" class="rows"></ul></section>
+</main>
+<footer><div class="wrap foot"><p data-text="contact"></p><div class="icons" data-links></div></div></footer>
+<script src="content.js"></script>
+<script src="icons.js"></script>
+<script src="common.js"></script>
+<script src="script.js"></script>
+</body>
 </html>

@@ -1,0 +1,114 @@
+// ============================================================
+//  網站上所有文字都在這裡。改完存檔，重新整理瀏覽器就會更新。
+//  ・文字放在引號 "..." 裡面，每一項後面要有逗號
+//  ・url 留空 "" 時，該連結會顯示成虛線（代表還沒填）
+//  ・圖片放進 images 資料夾，然後填 "images/檔名.jpg"
+//  ・想新增一筆，就複製一整組 { ... }, 再改內容
+// ============================================================
+const CONTENT = {
+  name: "KuanNing Chang",
+  fullName: "KuanNing Chang",
+  role: "Ph.D. Candidate in Design, National Taipei University of Technology",
+  statement: "Building thoughtful interactions between people and technology.",
+
+  // Email、CV、LinkedIn、Google Scholar 會顯示成圖示；新增其他名稱則會顯示文字
+  links: [
+    { label: "Email", url: "" },          // 例："mailto:you@example.com"
+    { label: "CV", url: "" },             // 例："cv.pdf"
+    { label: "LinkedIn", url: "" },
+    { label: "Google Scholar", url: "" },
+  ],
+
+  photo: "",                              // 例："images/me.jpg"
+  about: [
+    "I'm KuanNing Chang. I explore interactive systems, extended reality (XR), and physical-digital experiences through research and hands-on prototyping.",
+    "My current focus is XR interaction, tangible interfaces, tabletop robotics, and prototyping interactive experiences.",
+  ],
+
+  // 最新的放最上面。沒有消息就留 []，整欄會隱藏。格式：
+  // { date: "Dec 2026", text: "..." },
+  news: [],
+
+  // 第一個作品會在首頁放大顯示。每個作品都會自動有自己的介紹頁。
+  // ・slug 是網址名稱，只用小寫英文、數字和 -，不能重複
+  //   例：slug: "my-app" 的網址是 project.html?p=my-app
+  // ・image 是首頁平常顯示的縮圖，也是介紹頁的封面圖
+  // ・hoverImage 是游標移到卡片上時換成的另一張圖
+  // ・兩張圖建議用相同比例 16:10，例如 1600 x 1000
+  // ・text 是首頁和介紹頁開頭的簡介
+  // ・sections 是介紹頁的段落，可以自由增減
+  //   段落要放圖就寫 image 和 caption，不放圖就把這兩項刪掉
+  //   格式：{ heading: "Process", text: ["第一段", "第二段"], image: "images/a.jpg", caption: "圖說" },
+  // ・links 的格式：{ label: "Video", url: "https://..." },
+  // ・不需要的 role、team、keywords 留空 ""，不需要連結就寫 links: []
+  work: [
+    {
+      slug: "deskmate",
+      title: "DeskMate: A Tabletop Mobile Robot for XR Interaction", type: "XR interaction", year: "2026", image: "", hoverImage: "",
+      text: "A tabletop mobile robot concept that integrates an existing XR controller, giving an otherwise idle controller an active physical role in XR experiences.",
+      role: "", team: "", keywords: "XR, Robotics, Arduino, Physical Interaction",
+      links: [],
+      sections: [],
+    },
+    {
+      slug: "xr-interaction",
+      title: "XR Interaction Experiments", type: "Prototyping", year: "2026", image: "", hoverImage: "",
+      text: "Exploring how physical objects, movement, and tangible feedback can extend interaction in immersive environments.",
+      role: "", team: "", keywords: "XR, Interaction Design, Prototype",
+      links: [],
+      sections: [],
+    },
+    {
+      slug: "tangible-systems",
+      title: "Tangible Interactive Systems", type: "Interactive systems", year: "Ongoing", image: "", hoverImage: "",
+      text: "A collection of experiments connecting digital experiences with physical artifacts and responsive systems.",
+      role: "", team: "", keywords: "Tangible UI, HCI, Prototyping",
+      links: [],
+      sections: [],
+    },
+  ],
+
+  // 沒有論文的話，把這裡改成 publications: [] 整個區塊就會消失
+  // ・doi 只要填編號，例：doi: "10.1145/1234567.1234568"（貼完整的 https://doi.org/... 也可以）
+  //   這篇沒有 DOI 的話，把 doi: "", 整段刪掉就不會顯示
+  // ・award 填獎項名稱就會出現小獎盃，例：award: "Best Paper Award"；沒得獎就留空 ""
+  // ・url 是論文標題的連結，例如 PDF 或專案網頁，不需要就留空
+  publications: [
+    { year: "2026", title: "ControllerBall: Redistributing Agency through Embodied Interaction with Shared Props in Extended Reality",
+      authors: "Ta-Wei Liu, Yen-Hua Lai, Yun-Ru Hsu, Jung Shen, Kuan-Ning Chang, Tse-Yu Pan, Ping-Hsuan Han",
+      venue: "Proceedings of the Augmented Humans International Conference 2026, Demo", award: "", doi: "10.1145/3795011.3797409", url: "" },
+    { year: "2026", title: "Card. I/O: Exercise Data-Driven AI Generative Content in Immersive Exertion Interaction for Personal Informatics Reflection",
+      authors: "Kuan-Ning Chang, Yu-Hin Chan, Tse-Yu Pan, Chien-Hsing Chou, Ping-Hsuan Han",
+      venue: "2026 IEEE International Conference on Artificial Intelligence and eXtended and Virtual Reality (AIxVR)", award: "", doi: "10.1109/aixvr67263.2026.00055", url: "" },
+    { year: "2025", title: "Embracing “Lost Tracking” Events: Exploring Design Considerations for Embodied Virtual Pets in Extended Reality",
+      authors: "Jih-Hsuan Peng, Kuan-Ning Chang, Jung Shen, Chieh-Hsin Liu, Meng-Wei Lu, Ping-Hsuan Han",
+      venue: "2025 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct), Poster", award: "", doi: "10.1109/ismar-adjunct68609.2025.00202", url: "" },
+    { year: "2025", title: "Avacard: Exercise Data-Driven AI-Generated Cards to Enhance Interactivity for Extended Reality Exergame through Metagame",
+      authors: "Kuan-Ning Chang, Yu-Hin Chan, Jung Shen, Meng-Wei Lu, Tse-Yu Pan, Ping-Hsuan Han",
+      venue: "2025 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct), Demo", award: "", doi: "10.1109/ismar-adjunct68609.2025.00270", url: "" },
+    { year: "2025", title: "Hit Around: Substitutional Moving Robot for Immersive and Exertion Interaction with Encountered-Type Haptic",
+      authors: "Yu-Hsiang Weng, Ping-Hsuan Han, Kuan-Ning Chang, Chi-Yu Lin, Chia-Hui Lin, Ho Yin Ng, Chien-Hsing Chou, Wen-Hsin Chiu",
+      venue: "IEEE Transactions on Visualization and Computer Graphics", award: "", doi: "10.1109/tvcg.2025.3549556", url: "" },
+    { year: "2024", title: "Petroller: Altering the Virtual Reality Controller with an Attachable Prop-based Haptic for Embodied Virtual Companion",
+      authors: "Ta-Wei Liu, Pei-Cih Zeng, Guan-Yi Lu, Kuan-Ning Chang, Jih Hsuan Peng, Ping-Hsuan Han",
+      venue: "ACM SIGGRAPH Asia 2024 XR", award: "Best Paper Honorable Mention", doi: "10.1145/3681759.3688912", url: "" },
+    { year: "2024", title: "Metapunch X: Combing Multidisplay and Exertion Interaction for Watching and Playing E-sports in Multiverse",
+      authors: "Kuan-Ning Chang, Chia-Hui Lin, Yu-Hsiang Weng, Yu-Hin Chan, Po-Hsun Chen, Pei-Cih Zeng, Chien-Hsing Chou, Wen-Hsin Chiu, Ping-Hsuan Han",
+      venue: "ACM SIGGRAPH 2024 Immersive Pavilion", award: "Best Paper Honorable Mention", doi: "10.1145/3641521.3664403", url: "" },
+    { year: "2020", title: "Elastic-Move: Passive Force Feedback Devices for Virtual Reality Locomotion",
+      authors: "Da-Chung Yi, Kuan-Ning Chang, Yun-Hsuan Tai, I-Cheng Chen, Yi-Ping Hung",
+      venue: "2020 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)", award: "", doi: "10.1109/vrw50115.2020.00234", url: "" },
+  ],
+
+  // 學歷和工作經歷，最新的放最上面；整區不要就改成 []
+  education: [
+    { time: "2023 – Present", title: "Ph.D. Candidate in Design", place: "National Taipei University of Technology", text: "" },
+    { time: "2018 – 2020", title: "M.F.A. in Animation and Film Art", place: "Tainan National University of the Arts", text: "" },
+    { time: "2014 – 2018", title: "B.S. in Computer Science and Communication Engineering", place: "Providence University", text: "" },
+  ],
+
+  // 工作經歷格式：{ time: "2024 – Present", title: "職稱", place: "公司或實驗室", text: "負責的事" },
+  experience: [],
+
+  contact: "I’m always happy to connect about research, prototypes, and new ideas.",
+};
