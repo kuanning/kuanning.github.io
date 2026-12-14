@@ -39,7 +39,7 @@ if (C.education.length) $("#edu-list").innerHTML = timeline(C.education);
 if (C.experience.length) $("#exp-list").innerHTML = timeline(C.experience);
 // 得獎作品名稱和論文標題冒號前的名稱相同時，自動連到下面那篇論文
 const workLink = (work) => work && C.publications.some((p) => shortName(p) === work) ? `<a href="#${pubId(work)}">${work}</a>` : work;
-if (C.awards.length) $("#award-list").innerHTML = C.awards.map((a) => `<li><span class="meta">${a.time}</span><div><p class="award">${TROPHY}<span>${a.title}</span></p><p class="meta">${[workLink(a.work), a.org].filter(Boolean).join(", ")}</p></div></li>`).join("");
+if (C.awards.length) $("#award-list").innerHTML = C.awards.map((a) => `<li><span class="meta">${a.time}</span><div><p class="award">${a.title}</p><p class="meta">${[workLink(a.work), a.org].filter(Boolean).join(", ")}</p></div></li>`).join("");
 
 
 // 從作品頁的選單回到首頁時，等內容填完、頁面載入後再直接跳到該區

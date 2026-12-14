@@ -86,8 +86,6 @@ main a { color: var(--deep); }
 #award-list li { padding: 14px 0; }
 #award-list li:first-child { padding-top: 4px; }
 #award-list .award { margin-top: 0; font-size: 17px; }
-#award-list .award svg { margin-top: 7px; }
-#award-list div > .meta { padding-left: 24px; }
 #award-list li > .meta { line-height: 30px; }
 /* 從 Awards 點過來時，上方留一點空間，並用金色短線標出那篇論文 */
 #pub-list li { scroll-margin-top: 24px; }
