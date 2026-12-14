@@ -12,14 +12,17 @@ const CONTENT = {
   statement: "Building thoughtful interactions between people and technology.",
 
   // Email、CV、LinkedIn、Google Scholar 會顯示成圖示；新增其他名稱則會顯示文字
+  // 網址照貼就好：http 開頭的外部連結和 PDF 會自動開新分頁
   links: [
     { label: "Email", url: "mailto:kuan19951215@gmail.com" },
     { label: "CV", url: "" },             // 例："cv.pdf"
-    { label: "LinkedIn", url: "" },
-    { label: "Google Scholar", url: "" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/kuanningg/" },
+    { label: "Google Scholar", url: "https://scholar.google.com.tw/citations?user=GnkvJokAAAAJ&hl=zh-TW&citsig=ANhW0C4sCApW5FBQKN-_PKwwCHOY" },
   ],
 
-  photo: "",                              // 例："images/me.jpg"
+  credit: "Designed by Kuan Ning Chang, built with Claude Code",  // 頁尾右側的小字，留空 "" 就不顯示
+
+  photo: "images/MyPhoto.jpg",            // 建議用正方形照片
   about: [
     "I'm KuanNing Chang. I explore interactive systems, extended reality (XR), and physical-digital experiences through research and hands-on prototyping.",
     "My current focus is XR interaction, tangible interfaces, tabletop robotics, and prototyping interactive experiences.",
@@ -32,9 +35,11 @@ const CONTENT = {
   // 第一個作品會在首頁放大顯示。每個作品都會自動有自己的介紹頁。
   // ・slug 是網址名稱，只用小寫英文、數字和 -，不能重複
   //   例：slug: "my-app" 的網址是 project.html?p=my-app
-  // ・image 是首頁平常顯示的縮圖，也是介紹頁的封面圖
+  // ・image 是首頁平常顯示的縮圖
   // ・hoverImage 是游標移到卡片上時換成的另一張圖
-  // ・兩張圖建議用相同比例 16:10，例如 1600 x 1000
+  // ・photos 是介紹頁上方的照片，放 2 到 5 張，第一張會放大（剛好 2 張時並排）
+  //   例：photos: ["images/a.jpg", "images/b.jpg", "images/c.jpg"],
+  // ・圖片都會裁成 16:10，建議 1600 x 1000
   // ・text 是首頁和介紹頁開頭的簡介
   // ・sections 是介紹頁的段落，可以自由增減
   //   段落要放圖就寫 image 和 caption，不放圖就把這兩項刪掉
@@ -45,6 +50,7 @@ const CONTENT = {
     {
       slug: "deskmate",
       title: "DeskMate: A Tabletop Mobile Robot for XR Interaction", type: "XR interaction", year: "2026", image: "", hoverImage: "",
+      photos: ["", "", ""],
       text: "A tabletop mobile robot concept that integrates an existing XR controller, giving an otherwise idle controller an active physical role in XR experiences.",
       role: "", team: "", keywords: "XR, Robotics, Arduino, Physical Interaction",
       links: [],
@@ -53,6 +59,7 @@ const CONTENT = {
     {
       slug: "xr-interaction",
       title: "XR Interaction Experiments", type: "Prototyping", year: "2026", image: "", hoverImage: "",
+      photos: ["", "", ""],
       text: "Exploring how physical objects, movement, and tangible feedback can extend interaction in immersive environments.",
       role: "", team: "", keywords: "XR, Interaction Design, Prototype",
       links: [],
@@ -61,6 +68,7 @@ const CONTENT = {
     {
       slug: "tangible-systems",
       title: "Tangible Interactive Systems", type: "Interactive systems", year: "Ongoing", image: "", hoverImage: "",
+      photos: ["", "", ""],
       text: "A collection of experiments connecting digital experiences with physical artifacts and responsive systems.",
       role: "", team: "", keywords: "Tangible UI, HCI, Prototyping",
       links: [],

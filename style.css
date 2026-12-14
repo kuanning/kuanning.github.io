@@ -1,7 +1,7 @@
 /* 想換顏色，改這幾行就好 */
 :root {
   --deep: #000000;        /* 頁首、頁尾底色與連結 */
-  --on-deep: #ffffff;     /* 深色底上的文字，以及靠近游標的線條 */
+  --on-deep: #ffffff;     /* 深色底上的文字 */
   --on-deep-soft: #b8b8b8;/* 深色底上的次要文字 */
   --stroke: #6e6e6e;      /* 離游標較遠的線條 */
   --ink: #111111;         /* 內文 */
@@ -9,7 +9,9 @@
   --line: #dcdcdc;        /* 分隔線 */
   --paper: #ffffff;       /* 頁面底色 */
   --tint: #f0f0f0;        /* 圖片預留位置 */
+  --accent: #c99700;      /* 首頁強調色：游標附近的線條、連結底線 */
   --gold: #c99700;        /* 得獎獎盃 */
+  --gold-dim: #9a7400;    /* 頁尾製作說明，較暗的金色 */
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
@@ -57,7 +59,7 @@ h3 { font-size: 21px; line-height: 1.4; }
 main a { color: var(--deep); }
 
 .about { display: grid; grid-template-columns: 220px 1.3fr 1fr; gap: 56px; }
-#photo { aspect-ratio: 4/5; background: var(--tint); border-radius: 6px; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 15px; align-self: start; }
+#photo { aspect-ratio: 1; background: var(--tint); border-radius: 6px; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 15px; align-self: start; }
 .prose p + p { margin-top: 1em; }
 #news div { padding: 14px 0; border-top: 1px solid var(--line); }
 #news div:first-child { border: 0; padding-top: 0; }
@@ -76,7 +78,7 @@ main a { color: var(--deep); }
 .rows li:first-child { border: 0; padding-top: 4px; }
 .award { display: flex; gap: 8px; font-size: 15px; font-weight: 700; margin-top: 4px; }
 .award svg { flex: none; width: 16px; height: 16px; margin-top: 5px; fill: var(--gold); }
-.place { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
 .location { color: var(--muted); font-size: 15px; white-space: nowrap; }
 .location svg { width: 13px; height: 13px; margin-right: 4px; vertical-align: -1px; fill: currentColor; }
 .doi { font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
@@ -84,11 +86,25 @@ main a { color: var(--deep); }
 .timeline li::before { content: ""; position: absolute; left: 0; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--deep); }
 .timeline li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 28px; bottom: -2px; width: 2px; background: var(--line); }
 
+/* 白色背景的互動效果，位在所有內容後面 */
+/* 作品頁上方的黑底放到網格後面，網格才看得到 */
+.see-through { position: relative; background: none; }
+.see-through::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--deep); }
+.bg-field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
 /* 首頁作品卡片：整張都可以點 */
 .work article { position: relative; }
 .work h3 a { text-decoration: none; }
 .work h3 a::after { content: ""; position: absolute; inset: 0; }
 .work article:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* 首頁強調色：游標移到連結時，底線變成強調色；文字維持黑白 */
+.home .nav-links a:hover, .home main a:hover, .home .work article:hover h3 a { text-decoration: underline 2px var(--accent); text-underline-offset: .3em; }
+.home .nav-links a:hover { color: inherit; }
+/* 游標停在選單、連結或作品上時，背景線條變淡；數字越小越淡 */
+.home #field, .home .bg-field { transition: opacity .25s; }
+.home:has(.hero a:hover) #field { opacity: .45; }
+.home:has(main a:hover) .bg-field { opacity: .3; }
 
 /* 選到卡片時換成第二張圖；觸控裝置沒有游標，固定顯示第一張 */
 .work .shot { position: relative; }
@@ -103,14 +119,19 @@ main a { color: var(--deep); }
 .facts { display: flex; flex-wrap: wrap; gap: 20px 56px; margin: 36px 0 28px; }
 .facts dt { color: var(--on-deep-soft); font-size: 15px; }
 .facts dd { margin: 0; font-weight: 500; }
-.cover { padding-top: 48px; }
+/* 照片區：2 張並排；3 到 5 張時第一張放大，其餘排在下面 */
+.gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; padding-top: 48px; }
+.gallery .shot { grid-column: span 3; }
+.gallery .shot:first-child { grid-column: 1/-1; }
+.gallery[data-count="2"] .shot { grid-column: span 3; }
+.gallery[data-count="4"] .shot:not(:first-child) { grid-column: span 2; }
 .project .prose { max-width: 38em; }
 .project figure { margin: 32px 0 0; }
 figcaption { margin-top: 10px; }
-.next { margin-top: 88px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; }
-.next a { font-size: 30px; font-weight: 700; line-height: 1.4; justify-self: start; text-decoration-thickness: 2px; }
 
 footer { background: var(--deep); color: var(--on-deep); padding: 40px 0; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
+.credit { color: var(--gold-dim); font-size: 14px; text-wrap: balance; }
 main { padding-bottom: 72px; }
 
 @media (max-width: 900px) {
@@ -127,6 +148,9 @@ main { padding-bottom: 72px; }
   #field { height: 220px; }
   #photo { width: 180px; }
   section { padding-top: 64px; }
+  .gallery { gap: 12px; padding-top: 32px; }
+  .gallery[data-count="2"] .shot, .gallery[data-count="4"] .shot:last-child { grid-column: 1/-1; }
+  .gallery[data-count="4"] .shot:nth-child(2), .gallery[data-count="4"] .shot:nth-child(3) { grid-column: span 3; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .thumb { transition: none; } }
 

@@ -17,13 +17,13 @@ function doiLink(doi) {
   if (doi === undefined) return "";
   const id = doi.trim().replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i, "");
   if (!id && !DRAFT) return "";
-  return `<p class="doi">${id ? `<a href="https://doi.org/${encodeURI(id)}">DOI: ${id}</a>` : link("DOI", "")}</p>`;
+  return `<p class="doi">${id ? `<a href="https://doi.org/${encodeURI(id)}" aria-label="DOI ${id}">DOI</a>` : link("DOI", "")}</p>`;
 }
 // 依年月由新到舊排序；同年同月維持 content.js 裡的順序
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const pubTime = (p) => Number(p.year) * 12 + MONTHS.indexOf((p.month || "").slice(0, 3).toLowerCase());
 if (C.publications.length) $("#pub-list").innerHTML = [...C.publications].sort((a, b) => pubTime(b) - pubTime(a)).map((p) => `<li><span class="meta">${p.month ? p.month + " " : ""}${p.year}</span><div><h3>${title(p.title, p.url)}</h3><p>${p.authors}</p><p class="meta">${p.venue}</p>${p.award ? `<p class="award">${TROPHY}<span>${p.award}</span></p>` : ""}${doiLink(p.doi)}</div></li>`).join("");
-const timeline = (list) => list.map((b) => `<li><p class="meta">${b.time}</p><h3>${b.title}</h3><p class="place">${b.place}${b.location ? `<span class="location">${PIN}${b.location}</span>` : ""}</p><p class="meta">${b.text}</p></li>`).join("");
+const timeline = (list) => list.map((b) => `<li><p class="meta when">${b.time}${b.location ? `<span class="location">${PIN}${b.location}</span>` : ""}</p><h3>${b.title}</h3><p>${b.place}</p><p class="meta">${b.text}</p></li>`).join("");
 if (C.education.length) $("#edu-list").innerHTML = timeline(C.education);
 if (C.experience.length) $("#exp-list").innerHTML = timeline(C.experience);
 
@@ -37,7 +37,7 @@ if (location.hash.length > 1) addEventListener("load", () => {
 const cv = $("#field"), g = cv.getContext("2d");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const css = getComputedStyle(document.documentElement);
-const bright = css.getPropertyValue("--on-deep").trim(), dim = css.getPropertyValue("--stroke").trim();
+const bright = css.getPropertyValue("--accent").trim(), dim = css.getPropertyValue("--stroke").trim();
 let W, H, target = null, p = null, visible = true;
 function size() {
   const d = devicePixelRatio || 1;

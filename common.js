@@ -15,11 +15,15 @@ function iconLink({ label, url }) {
 
 document.title = C.name;
 document.querySelectorAll("[data-text]").forEach((el) => { el.textContent = C[el.dataset.text]; });
-// 頁尾不放 CV；一個連結都沒有時，公開版不顯示頁尾
+// 頁尾不放 CV；連結和 credit 都沒有時，公開版不顯示頁尾
 document.querySelectorAll("[data-links]").forEach((el) => {
   const links = el.dataset.links === "footer" ? C.links.filter((l) => l.label !== "CV") : C.links;
   el.innerHTML = links.map(iconLink).join("");
-  if (!el.innerHTML) (el.closest("footer") || el).remove();
+  if (!el.innerHTML) (C.credit ? el : el.closest("footer") || el).remove();
+});
+// 外部連結和 PDF 一律開新分頁；Email、選單、作品頁留在原分頁
+addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll('a[href^="http"], a[href$=".pdf"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
 });
 // 作品還沒有圖片時，用同一套線條畫出預留圖
 function placeholder(i) {

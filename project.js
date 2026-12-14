@@ -19,7 +19,10 @@ if (!w) {
     <div class="prose">${s.text.map((p) => `<p>${p}</p>`).join("")}</div>
     ${"image" in s ? `<figure>${shot(s.image, s.caption || "", n + i)}${s.caption ? `<figcaption class="meta">${s.caption}</figcaption>` : ""}</figure>` : ""}
   </div></section>`;
-  const next = C.work[(n + 1) % C.work.length];
-  $("#project").innerHTML = `<div class="cover">${shot(w.image, w.title, n)}</div>${(w.sections || []).map(section).join("")}
-    ${next !== w ? `<nav class="next" aria-label="Next project"><span class="meta">Next project</span><a href="${projectUrl(next)}">${next.title}</a></nav>` : ""}`;
+  // 照片區：最多 5 張。還沒填的格子只在本機顯示預留圖；一張都沒有時改用首頁縮圖
+  let photos = (w.photos || []).slice(0, 5);
+  if (!DRAFT) photos = photos.filter(Boolean);
+  if (!photos.length) photos = [w.image];
+  const gallery = photos.map((p, i) => shot(p, `${w.title}, photo ${i + 1}`, n + i)).join("");
+  $("#project").innerHTML = `<div class="gallery" data-count="${photos.length}">${gallery}</div>${(w.sections || []).map(section).join("")}`;
 }
