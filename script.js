@@ -30,11 +30,16 @@ const tag = (text) => text ? `<span class="conf">${text}</span>` : "";
 // 依年月由新到舊排序；同年同月維持 content.js 裡的順序
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const pubTime = (p) => Number(p.year) * 12 + MONTHS.indexOf((p.month || "").slice(0, 3).toLowerCase());
-if (C.publications.length) $("#pub-list").innerHTML = [...C.publications].sort((a, b) => pubTime(b) - pubTime(a)).map((p) => `<li><div class="when-where"><span class="meta">${p.month ? p.month + " " : ""}${p.year}</span>${tag(p.conf)}${tag(p.type)}</div><div><h3>${title(p.title, p.url)}</h3><p>${markMe(p.authors)}</p><p class="meta">${p.venue}</p>${p.award ? `<p class="award">${TROPHY}<span>${p.award}</span></p>` : ""}${doiLink(p.doi)}</div></li>`).join("");
+// 每篇論文的錨點，用標題冒號前的名稱，例如 DeskMate → #pub-deskmate
+const pubId = (name) => "pub-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const shortName = (p) => p.title.split(":")[0].trim();
+if (C.publications.length) $("#pub-list").innerHTML = [...C.publications].sort((a, b) => pubTime(b) - pubTime(a)).map((p) => `<li id="${pubId(shortName(p))}"><div class="when-where"><span class="meta">${p.month ? p.month + " " : ""}${p.year}</span>${tag(p.conf)}${tag(p.type)}</div><div><h3>${title(p.title, p.url)}</h3><p>${markMe(p.authors)}</p><p class="meta">${p.venue}</p>${p.award ? `<p class="award">${TROPHY}<span>${p.award}</span></p>` : ""}${doiLink(p.doi)}</div></li>`).join("");
 const timeline = (list) => list.map((b) => `<li><p class="meta when">${b.time}${b.location ? `<span class="location">${PIN}${b.location}</span>` : ""}</p><h3>${b.title}</h3><p>${b.place}</p><p class="meta">${b.text}</p></li>`).join("");
 if (C.education.length) $("#edu-list").innerHTML = timeline(C.education);
 if (C.experience.length) $("#exp-list").innerHTML = timeline(C.experience);
-if (C.awards.length) $("#award-list").innerHTML = C.awards.map((a) => `<li><span class="meta">${a.time}</span><div><p class="award">${TROPHY}<span>${a.title}</span></p><p class="meta">${[a.work, a.org].filter(Boolean).join(", ")}</p></div></li>`).join("");
+// 得獎作品名稱和論文標題冒號前的名稱相同時，自動連到下面那篇論文
+const workLink = (work) => work && C.publications.some((p) => shortName(p) === work) ? `<a href="#${pubId(work)}">${work}</a>` : work;
+if (C.awards.length) $("#award-list").innerHTML = C.awards.map((a) => `<li><span class="meta">${a.time}</span><div><p class="award">${TROPHY}<span>${a.title}</span></p><p class="meta">${[workLink(a.work), a.org].filter(Boolean).join(", ")}</p></div></li>`).join("");
 
 
 // 從作品頁的選單回到首頁時，等內容填完、頁面載入後再直接跳到該區

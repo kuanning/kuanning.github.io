@@ -89,6 +89,9 @@ main a { color: var(--deep); }
 #award-list .award svg { margin-top: 7px; }
 #award-list div > .meta { padding-left: 24px; }
 #award-list li > .meta { line-height: 30px; }
+/* 從 Awards 點過來時，上方留一點空間，並用金色短線標出那篇論文 */
+#pub-list li { scroll-margin-top: 24px; }
+#pub-list li:target h3 { text-decoration: underline 2px var(--accent); text-underline-offset: .3em; }
 .when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
 .location { color: var(--muted); font-size: 15px; white-space: nowrap; }
 .location svg { width: 13px; height: 13px; margin-right: 4px; vertical-align: -1px; fill: currentColor; }

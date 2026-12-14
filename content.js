@@ -138,7 +138,7 @@ const CONTENT = {
   ],
 
   // 獎項，會依這裡的順序顯示，最新的放最上面；整區不要就改成 []
-  // ・title 是獎項名稱，org 是活動或頒獎單位，work 是得獎作品
+  // ・title 是獎項名稱，org 是活動或頒獎單位，work 是得獎作品；和論文標題冒號前的名稱相同時，會自動連到那篇論文
   // ・論文下面的小獎盃是另外填在 publications 的 award，兩邊要一起改
   awards: [
     { time: "Nov 2026", title: "Best Demo Honorable Mention", org: "ACM VRST 2026", work: "DeskMate" },
