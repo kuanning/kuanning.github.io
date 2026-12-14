@@ -129,5 +129,11 @@ const CONTENT = {
   ],
 
   // 工作經歷格式：{ time: "2024 – Present", title: "職稱", place: "公司或實驗室", location: "Taipei", text: "負責的事" },
-  experience: [],
+  experience: [
+    { time: "2023", title: "Research Assistant", place: "National Taipei University of Technology", location: "Taipei", text: "" },
+    { time: "2022", title: "Project Manager", place: "IoT Service Hub, Northern Taiwan", location: "Taipei", text: "" },
+    { time: "2020 – 2021", title: "Research Assistant", place: "Tainan National University of the Arts", location: "Tainan", text: "Wrote project reports and planned, installed and hosted project exhibitions." },
+    { time: "2018 – 2020", title: "Research Assistant", place: "Tainan National University of the Arts", location: "Tainan", text: "Developed an AR picture book, wrote project reports and helped install and host exhibitions." },
+    { time: "2018", title: "UI/UX Design Intern", place: "Hamastar Technology", location: "Kaohsiung", text: "Designed e-book layouts, interactions and 2D content, created UI and icons, and tested VR systems." },
+  ],
 };
