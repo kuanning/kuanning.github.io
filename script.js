@@ -19,10 +19,18 @@ function doiLink(doi) {
   if (!id && !DRAFT) return "";
   return `<p class="doi">${id ? `<a href="https://doi.org/${encodeURI(id)}" aria-label="DOI ${id}">DOI</a>` : link("DOI", "")}</p>`;
 }
+// 作者欄裡自己的名字（content.js 的 authorName）加粗體和底線
+// 每個名字包起來，換行時不會從名字中間（例如 Ping-Hsuan）斷開
+const markMe = (authors) => {
+  const names = authors.split(/,\s*/).map((n) => `<span class="name">${n}</span>`).join(", ");
+  return C.authorName ? names.replaceAll(C.authorName, `<strong class="me">${C.authorName}</strong>`) : names;
+};
+// 時間下面的標籤：conf（研討會）和 type（Demo、Poster…）
+const tag = (text) => text ? `<span class="conf">${text}</span>` : "";
 // 依年月由新到舊排序；同年同月維持 content.js 裡的順序
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const pubTime = (p) => Number(p.year) * 12 + MONTHS.indexOf((p.month || "").slice(0, 3).toLowerCase());
-if (C.publications.length) $("#pub-list").innerHTML = [...C.publications].sort((a, b) => pubTime(b) - pubTime(a)).map((p) => `<li><span class="meta">${p.month ? p.month + " " : ""}${p.year}</span><div><h3>${title(p.title, p.url)}</h3><p>${p.authors}</p><p class="meta">${p.venue}</p>${p.award ? `<p class="award">${TROPHY}<span>${p.award}</span></p>` : ""}${doiLink(p.doi)}</div></li>`).join("");
+if (C.publications.length) $("#pub-list").innerHTML = [...C.publications].sort((a, b) => pubTime(b) - pubTime(a)).map((p) => `<li><div class="when-where"><span class="meta">${p.month ? p.month + " " : ""}${p.year}</span>${tag(p.conf)}${tag(p.type)}</div><div><h3>${title(p.title, p.url)}</h3><p>${markMe(p.authors)}</p><p class="meta">${p.venue}</p>${p.award ? `<p class="award">${TROPHY}<span>${p.award}</span></p>` : ""}${doiLink(p.doi)}</div></li>`).join("");
 const timeline = (list) => list.map((b) => `<li><p class="meta when">${b.time}${b.location ? `<span class="location">${PIN}${b.location}</span>` : ""}</p><h3>${b.title}</h3><p>${b.place}</p><p class="meta">${b.text}</p></li>`).join("");
 if (C.education.length) $("#edu-list").innerHTML = timeline(C.education);
 if (C.experience.length) $("#exp-list").innerHTML = timeline(C.experience);
