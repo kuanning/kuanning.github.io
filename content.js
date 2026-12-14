@@ -50,10 +50,19 @@ const CONTENT = {
   work: [
     {
       slug: "deskmate",
-      title: "DeskMate: A Tabletop Mobile Robot for XR Interaction", type: "XR interaction", year: "2026", image: "", hoverImage: "",
-      photos: ["", "", ""],
+      title: "DeskMate: A Tabletop Mobile Robot for XR Interaction", type: "XR interaction", year: "2026", image: "images/web/Deskmate_1.jpg", hoverImage: "images/web/Deskmate_2.jpg",
+      photos: ["images/web/Deskmate_1.jpg", "images/web/Deskmate_2.jpg"],
       text: "A tabletop mobile robot concept that integrates an existing XR controller, giving an otherwise idle controller an active physical role in XR experiences.",
       role: "", team: "", keywords: "XR, Robotics, Arduino, Physical Interaction",
+      links: [],
+      sections: [],
+    },
+    {
+      slug: "douball",
+      title: "DouBall: Cross-Coupled Input via Attachable Props for Physical Co-op Gameplay", type: "XR interaction", year: "2026", image: "images/web/Douball_1.jpg", hoverImage: "",
+      photos: ["images/web/Douball_1.jpg"],
+      text: "Two players each hold a physical ball that carries VR controllers from both of them, so one player's movements also act in the other's virtual world.",
+      role: "", team: "", keywords: "XR, Tangible Interaction, Multiplayer",
       links: [],
       sections: [],
     },
