@@ -82,6 +82,13 @@ main a { color: var(--deep); }
 .conf { border: 1px solid var(--muted); border-radius: 4px; padding: 2px 7px; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.4; }
 .award { color: var(--gold-dim); display: flex; gap: 8px; font-size: 15px; font-weight: 700; margin-top: 4px; }
 .award svg { flex: none; width: 16px; height: 16px; margin-top: 5px; fill: var(--gold); }
+/* Awards 區塊：一個獎兩行，比論文緊湊 */
+#award-list li { padding: 14px 0; }
+#award-list li:first-child { padding-top: 4px; }
+#award-list .award { margin-top: 0; font-size: 17px; }
+#award-list .award svg { margin-top: 7px; }
+#award-list div > .meta { padding-left: 24px; }
+#award-list li > .meta { line-height: 30px; }
 .when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
 .location { color: var(--muted); font-size: 15px; white-space: nowrap; }
 .location svg { width: 13px; height: 13px; margin-right: 4px; vertical-align: -1px; fill: currentColor; }

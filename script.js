@@ -34,6 +34,7 @@ if (C.publications.length) $("#pub-list").innerHTML = [...C.publications].sort((
 const timeline = (list) => list.map((b) => `<li><p class="meta when">${b.time}${b.location ? `<span class="location">${PIN}${b.location}</span>` : ""}</p><h3>${b.title}</h3><p>${b.place}</p><p class="meta">${b.text}</p></li>`).join("");
 if (C.education.length) $("#edu-list").innerHTML = timeline(C.education);
 if (C.experience.length) $("#exp-list").innerHTML = timeline(C.experience);
+if (C.awards.length) $("#award-list").innerHTML = C.awards.map((a) => `<li><span class="meta">${a.time}</span><div><p class="award">${TROPHY}<span>${a.title}</span></p><p class="meta">${[a.work, a.org].filter(Boolean).join(", ")}</p></div></li>`).join("");
 
 
 // 從作品頁的選單回到首頁時，等內容填完、頁面載入後再直接跳到該區

@@ -41,6 +41,6 @@ const projectUrl = (w) => `project.html?p=${encodeURIComponent(w.slug)}`;
 
 // 沒有內容的區塊連同選單一起隱藏
 const hide = (id) => { $("#" + id)?.remove(); $(`.nav-links a[href$="#${id}"]`)?.remove(); };
-for (const id of ["work", "publications", "education", "experience"]) if (!C[id].length) hide(id);
-// 選單的 Background 包含學歷和工作經歷，兩區都空才隱藏
-if (!C.education.length && !C.experience.length) hide("background");
+for (const id of ["work", "publications", "education", "experience", "awards"]) if (!C[id].length) hide(id);
+// 選單的 Background 包含學歷、工作經歷和獎項，都空才隱藏
+if (!C.education.length && !C.experience.length && !C.awards.length) hide("background");
