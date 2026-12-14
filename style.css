@@ -72,10 +72,13 @@ main a { color: var(--deep); }
 .work article:first-child h3 { font-size: 30px; }
 
 .split { display: grid; grid-template-columns: 220px 1fr; gap: 56px; }
-.rows li { display: grid; grid-template-columns: 72px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+.rows li { display: grid; grid-template-columns: 76px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
 .rows li:first-child { border: 0; padding-top: 4px; }
 .award { display: flex; gap: 8px; font-size: 15px; font-weight: 700; margin-top: 4px; }
 .award svg { flex: none; width: 16px; height: 16px; margin-top: 5px; fill: var(--gold); }
+.place { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.location { color: var(--muted); font-size: 15px; white-space: nowrap; }
+.location svg { width: 13px; height: 13px; margin-right: 4px; vertical-align: -1px; fill: currentColor; }
 .doi { font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
 .timeline li { position: relative; padding: 0 0 36px 36px; }
 .timeline li::before { content: ""; position: absolute; left: 0; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--deep); }
@@ -107,9 +110,8 @@ figcaption { margin-top: 10px; }
 .next { margin-top: 88px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; }
 .next a { font-size: 30px; font-weight: 700; line-height: 1.4; justify-self: start; text-decoration-thickness: 2px; }
 
-footer { background: var(--deep); color: var(--on-deep); margin-top: 72px; padding: 64px 0; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
-.foot p { font-size: 24px; font-weight: 700; }
+footer { background: var(--deep); color: var(--on-deep); padding: 40px 0; }
+main { padding-bottom: 72px; }
 
 @media (max-width: 900px) {
   .about { grid-template-columns: 180px 1fr; gap: 40px; }
