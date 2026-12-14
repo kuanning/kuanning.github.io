@@ -132,8 +132,8 @@ const CONTENT = {
   experience: [
     { time: "Jan 2023 – Aug 2023", title: "Research Assistant", place: "National Taipei University of Technology", location: "Taipei", text: "" },
     { time: "Mar 2022 – Dec 2022", title: "Project Manager", place: "IoT Service Hub, Northern Taiwan", location: "Taipei", text: "" },
-    { time: "Sep 2020 – Jun 2021", title: "Research Assistant", place: "Tainan National University of the Arts", location: "Tainan", text: "Wrote project reports and planned, installed and hosted project exhibitions." },
-    { time: "Jan 2019 – Jul 2020", title: "Research Assistant", place: "Tainan National University of the Arts", location: "Tainan", text: "Developed an AR picture book, wrote project reports and helped install and host exhibitions." },
+    { time: "Sep 2020 – Jun 2021", title: "Research Assistant", place: "Tainan National University of the Arts", location: "Tainan", text: "Developed an AR picture book and helped install and host exhibitions." },
+    { time: "Jan 2019 – Jul 2020", title: "Research Assistant", place: "Tainan National University of the Arts", location: "Tainan", text: "Developed an AR picture book and helped install and host exhibitions." },
     { time: "Feb 2018 – Jul 2018", title: "UI/UX Design Intern", place: "Hamastar Technology", location: "Kaohsiung", text: "Designed e-book layouts, interactions and 2D content, created UI and icons, and tested VR systems." },
   ],
 };
