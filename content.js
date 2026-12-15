@@ -92,7 +92,8 @@ const CONTENT = {
   // ・doi 只要填編號，例：doi: "10.1145/1234567.1234568"（貼完整的 https://doi.org/... 也可以）
   //   這篇沒有 DOI 的話，把 doi: "", 整段刪掉就不會顯示
   // ・award 填獎項名稱就會出現小獎盃，例：award: "Best Paper Award"；沒得獎就留空 ""
-  // ・url 是論文標題的連結，例如 PDF 或專案網頁，不需要就留空
+  // ・pdf 貼論文 PDF 的網址，會顯示在 DOI 旁邊；留空 "" 就不顯示
+  // ・url 是論文標題的連結，例如專案網頁，不需要就留空
   // ・作者欄裡和 authorName 寫法相同的名字，會自動加粗體和底線
   authorName: "Kuan-Ning Chang",
   // ・conf 是顯示在時間下面的研討會或期刊簡稱，不需要就刪掉
@@ -100,34 +101,34 @@ const CONTENT = {
   publications: [
     { year: "2026", month: "Nov", conf: "ACM VRST", type: "Demo", title: "DeskMate: A Mobile Tabletop Robot Integrating VR Controllers for XR Interaction",
       authors: "Kuan-Ning Chang, Zhi Lynn Lay, Chun-Wen Lin, Chih-Han Liu, Chi-Yu Lin, Chien-Hsing Chou, Min-Chun Hu, Ping-Hsuan Han",
-      venue: "Proceedings of the 32nd ACM Symposium on Virtual Reality Software and Technology", award: "Best Demo Honorable Mention", doi: "10.1145/3822517.3849960", url: "" },    
+      venue: "Proceedings of the 32nd ACM Symposium on Virtual Reality Software and Technology", award: "Best Demo Honorable Mention", doi: "10.1145/3822517.3849960", pdf: "https://dl.acm.org/doi/pdf/10.1145/3822517.3849960", url: "" },    
     { year: "2026", month: "Nov", conf: "ACM VRST", type: "Demo", title: "DouBall: Cross-Coupled Input via Attachable Props for Physical Co-op Gameplay",
       authors: "Yun-Ru Hsu, Kuan-Ning Chang, Chih-Han Liu, Miguel Ying Jie Then, Tse-Yu Pan, Ping-Hsuan Han",
-      venue: "Proceedings of the 32nd ACM Symposium on Virtual Reality Software and Technology", award: "", doi: "10.1145/3822517.3849961", url: "" },
+      venue: "Proceedings of the 32nd ACM Symposium on Virtual Reality Software and Technology", award: "", doi: "10.1145/3822517.3849961", pdf: "https://dl.acm.org/doi/pdf/10.1145/3822517.3849961", url: "" },
     { year: "2026", month: "Mar", conf: "ACM AHs", type: "Demo", title: "ControllerBall: Redistributing Agency through Embodied Interaction with Shared Props in Extended Reality",
       authors: "Ta-Wei Liu, Yen-Hua Lai, Yun-Ru Hsu, Jung Shen, Kuan-Ning Chang, Tse-Yu Pan, Ping-Hsuan Han",
-      venue: "Proceedings of the Augmented Humans International Conference 2026", award: "", doi: "10.1145/3795011.3797409", url: "" },
+      venue: "Proceedings of the Augmented Humans International Conference 2026", award: "", doi: "10.1145/3795011.3797409", pdf: "https://dl.acm.org/doi/pdf/10.1145/3795011.3797409", url: "" },
     { year: "2026", month: "Jan", conf: "IEEE AIxVR", type: "Paper", title: "Card. I/O: Exercise Data-Driven AI Generative Content in Immersive Exertion Interaction for Personal Informatics Reflection",
       authors: "Kuan-Ning Chang, Yu-Hin Chan, Tse-Yu Pan, Chien-Hsing Chou, Ping-Hsuan Han",
-      venue: "2026 IEEE International Conference on Artificial Intelligence and eXtended and Virtual Reality", award: "", doi: "10.1109/aixvr67263.2026.00055", url: "" },
+      venue: "2026 IEEE International Conference on Artificial Intelligence and eXtended and Virtual Reality", award: "", doi: "10.1109/aixvr67263.2026.00055", pdf: "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11449953", url: "" },
     { year: "2025", month: "Oct", conf: "IEEE ISMAR", type: "Poster", title: "Embracing “Lost Tracking” Events: Exploring Design Considerations for Embodied Virtual Pets in Extended Reality",
       authors: "Jih-Hsuan Peng, Kuan-Ning Chang, Jung Shen, Chieh-Hsin Liu, Meng-Wei Lu, Ping-Hsuan Han",
-      venue: "2025 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)", award: "", doi: "10.1109/ismar-adjunct68609.2025.00202", url: "" },
+      venue: "2025 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)", award: "", doi: "10.1109/ismar-adjunct68609.2025.00202", pdf: "https://ieeexplore.ieee.org/document/11236305", url: "" },
     { year: "2025", month: "Oct", conf: "IEEE ISMAR", type: "Demo", title: "Avacard: Exercise Data-Driven AI-Generated Cards to Enhance Interactivity for Extended Reality Exergame through Metagame",
       authors: "Kuan-Ning Chang, Yu-Hin Chan, Jung Shen, Meng-Wei Lu, Tse-Yu Pan, Ping-Hsuan Han",
-      venue: "2025 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)", award: "Honorable Mention - Best Demonstration Award", doi: "10.1109/ismar-adjunct68609.2025.00270", url: "" },
+      venue: "2025 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)", award: "Honorable Mention - Best Demonstration Award", doi: "10.1109/ismar-adjunct68609.2025.00270", pdf: "https://ieeexplore.ieee.org/document/11236252", url: "" },
     { year: "2025", month: "May", conf: "IEEE TVCG", type: "Journal", title: "Hit Around: Substitutional Moving Robot for Immersive and Exertion Interaction with Encountered-Type Haptic",
       authors: "Yu-Hsiang Weng, Ping-Hsuan Han, Kuan-Ning Chang, Chi-Yu Lin, Chia-Hui Lin, Ho Yin Ng, Chien-Hsing Chou, Wen-Hsin Chiu",
-      venue: "IEEE Transactions on Visualization and Computer Graphics", award: "", doi: "10.1109/tvcg.2025.3549556", url: "" },
+      venue: "IEEE Transactions on Visualization and Computer Graphics", award: "", doi: "10.1109/tvcg.2025.3549556", pdf: "https://ieeexplore.ieee.org/document/10918879", url: "" },
     { year: "2024", month: "Dec", conf: "ACM SIGGRAPH Asia", type: "XR", title: "Petroller: Altering the Virtual Reality Controller with an Attachable Prop-based Haptic for Embodied Virtual Companion",
       authors: "Ta-Wei Liu, Pei-Cih Zeng, Guan-Yi Lu, Kuan-Ning Chang, Jih Hsuan Peng, Ping-Hsuan Han",
-      venue: "ACM SIGGRAPH Asia 2024", award: "XR Best Demo in Show Award", doi: "10.1145/3681759.3688912", url: "" },
+      venue: "ACM SIGGRAPH Asia 2024", award: "XR Best Demo in Show Award", doi: "10.1145/3681759.3688912", pdf: "https://dl.acm.org/doi/10.1145/3681759.3688912", url: "" },
     { year: "2024", month: "Jul", conf: "ACM SIGGRAPH", type: "Immersive Pavilion", title: "Metapunch X: Combing Multidisplay and Exertion Interaction for Watching and Playing E-sports in Multiverse",
       authors: "Kuan-Ning Chang, Chia-Hui Lin, Yu-Hsiang Weng, Yu-Hin Chan, Po-Hsun Chen, Pei-Cih Zeng, Chien-Hsing Chou, Wen-Hsin Chiu, Ping-Hsuan Han",
-      venue: "ACM SIGGRAPH 2024", award: "DCEXPO Jury Award", doi: "10.1145/3641521.3664403", url: "" },
+      venue: "ACM SIGGRAPH 2024", award: "DCEXPO Jury Award", doi: "10.1145/3641521.3664403", pdf: "https://dl.acm.org/doi/10.1145/3641521.3664403", url: "" },
     { year: "2020", month: "Mar", conf: "IEEE VRW", type: "Poster", title: "Elastic-Move: Passive Force Feedback Devices for Virtual Reality Locomotion",
       authors: "Da-Chung Yi, Kuan-Ning Chang, Yun-Hsuan Tai, I-Cheng Chen, Yi-Ping Hung",
-      venue: "2020 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops", award: "", doi: "10.1109/vrw50115.2020.00234", url: "" },
+      venue: "2020 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops", award: "", doi: "10.1109/vrw50115.2020.00234", pdf: "https://ieeexplore.ieee.org/document/9090589", url: "" },
   ],
 
   // 學歷和工作經歷，最新的放最上面；整區不要就改成 []
@@ -142,7 +143,7 @@ const CONTENT = {
     { time: "Jan 2023 – Aug 2023", title: "Research Assistant", place: "National Taipei University of Technology", location: "Taipei", text: "" },
     { time: "Mar 2022 – Dec 2022", title: "Project Manager", place: "IoT Service Hub, Northern Taiwan", location: "Taipei", text: "" },
     { time: "Sep 2020 – Jun 2021", title: "Research Assistant", place: "Tainan National University of the Arts", location: "Tainan", text: "Developed an AR picture book and helped install and host exhibitions." },
-    { time: "Jan 2019 – Jul 2020", title: "Research Assistant", place: "Tainan National University of the Arts", location: "Tainan", text: "Developed an AR picture book and helped install and host exhibitions." },
+    //{ time: "Jan 2019 – Jul 2020", title: "Research Assistant", place: "Tainan National University of the Arts", location: "Tainan", text: "Developed an AR picture book and helped install and host exhibitions." },
     { time: "Feb 2018 – Jul 2018", title: "UI/UX Design Intern", place: "Hamastar Technology", location: "Kaohsiung", text: "Designed e-book layouts, interactions and 2D content, created UI and icons, and tested VR systems." },
   ],
 

@@ -13,11 +13,13 @@ if (C.work.length) $("#work-list").innerHTML = C.work.map((w, i) => `<article>
   <div class="shot">${w.image ? `<img src="${w.image}" alt="">` : placeholder(i)}${hoverLayer(w)}</div>
   <div class="body"><h3><a href="${projectUrl(w)}">${w.title}</a></h3><p class="meta">${w.type}, ${w.year}</p><p>${w.text}</p></div></article>`).join("");
 // DOI 可以填編號或完整網址；寫了但留空會顯示虛線，沒寫就不顯示
-function doiLink(doi) {
-  if (doi === undefined) return "";
-  const id = doi.trim().replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i, "");
-  if (!id && !DRAFT) return "";
-  return `<p class="doi">${id ? `<a href="https://doi.org/${encodeURI(id)}" aria-label="DOI ${id}">DOI</a>` : link("DOI", "")}</p>`;
+// PDF 貼網址；留空時只在本機顯示虛線提醒
+function doiLink(doi, pdf) {
+  const id = (doi || "").trim().replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i, "");
+  const items = [];
+  if (doi !== undefined && (id || DRAFT)) items.push(id ? `<a href="https://doi.org/${encodeURI(id)}" aria-label="DOI ${id}">DOI</a>` : link("DOI", ""));
+  if (pdf !== undefined && (pdf.trim() || DRAFT)) items.push(link("PDF", pdf.trim()));
+  return items.length ? `<p class="doi">${items.join("")}</p>` : "";
 }
 // 作者欄裡自己的名字（content.js 的 authorName）加粗體和底線
 // 每個名字包起來，換行時不會從名字中間（例如 Ping-Hsuan）斷開
@@ -33,7 +35,7 @@ const pubTime = (p) => Number(p.year) * 12 + MONTHS.indexOf((p.month || "").slic
 // 每篇論文的錨點，用標題冒號前的名稱，例如 DeskMate → #pub-deskmate
 const pubId = (name) => "pub-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const shortName = (p) => p.title.split(":")[0].trim();
-if (C.publications.length) $("#pub-list").innerHTML = [...C.publications].sort((a, b) => pubTime(b) - pubTime(a)).map((p) => `<li id="${pubId(shortName(p))}"><div class="when-where"><span class="meta">${p.month ? p.month + " " : ""}${p.year}</span>${tag(p.conf)}${tag(p.type)}</div><div><h3>${title(p.title, p.url)}</h3><p>${markMe(p.authors)}</p><p class="meta">${p.venue}</p>${p.award ? `<p class="award">${TROPHY}<span>${p.award}</span></p>` : ""}${doiLink(p.doi)}</div></li>`).join("");
+if (C.publications.length) $("#pub-list").innerHTML = [...C.publications].sort((a, b) => pubTime(b) - pubTime(a)).map((p) => `<li id="${pubId(shortName(p))}"><div class="when-where"><span class="meta">${p.month ? p.month + " " : ""}${p.year}</span>${tag(p.conf)}${tag(p.type)}</div><div><h3>${title(p.title, p.url)}</h3><p>${markMe(p.authors)}</p><p class="meta">${p.venue}</p>${p.award ? `<p class="award">${TROPHY}<span>${p.award}</span></p>` : ""}${doiLink(p.doi, p.pdf)}</div></li>`).join("");
 const timeline = (list) => list.map((b) => `<li><p class="meta when">${b.time}${b.location ? `<span class="location">${PIN}${b.location}</span>` : ""}</p><h3>${b.title}</h3><p>${b.place}</p><p class="meta">${b.text}</p></li>`).join("");
 if (C.education.length) $("#edu-list").innerHTML = timeline(C.education);
 if (C.experience.length) $("#exp-list").innerHTML = timeline(C.experience);

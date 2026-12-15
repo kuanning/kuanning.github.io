@@ -94,7 +94,7 @@ main a { color: var(--deep); }
 .location { color: var(--muted); font-size: 15px; white-space: nowrap; }
 .location svg { width: 13px; height: 13px; margin-right: 4px; vertical-align: -1px; fill: currentColor; }
 .me { text-decoration: underline 1px; text-underline-offset: .25em; }
-.doi { font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
+.doi { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
 .timeline li { position: relative; padding: 0 0 36px 36px; }
 .timeline li::before { content: ""; position: absolute; left: 0; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--deep); }
 .timeline li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 28px; bottom: -2px; width: 2px; background: var(--line); }
